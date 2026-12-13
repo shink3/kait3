@@ -378,7 +378,7 @@ namespace kait3_roboclaw_hardware::driver {
         return unacknowledged_; 
     }
 
-    void RoboClaw::set_unacknoledged(bool unacknowledged) {
+    void RoboClaw::set_unacknowledged(bool unacknowledged) {
         if (is_open()) 
             throw std::logic_error("cannot change unacknoledged while serial is open");
 

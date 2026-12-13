@@ -49,7 +49,7 @@ namespace kait3_roboclaw_hardware::driver {
         ~RoboClaw();
 
     private:
-        static constexpr bool is_valid_baud_rate(std::uint32_t buad_rate) noexcept;
+        static constexpr bool is_valid_baud_rate(std::uint32_t baud_rate) noexcept;
         
         static constexpr bool is_valid_address(std::uint8_t address) noexcept;
 
@@ -100,11 +100,11 @@ namespace kait3_roboclaw_hardware::driver {
 
         bool exclusive_access() const noexcept;
 
-        void set_exclusive_access(bool exclusice_access);
+        void set_exclusive_access(bool exclusive_access);
 
         bool unacknowledged() const noexcept;
 
-        void set_unacknoledged(bool unacknowledged);
+        void set_unacknowledged(bool unacknowledged);
 
         std::uint32_t max_attempts() const noexcept;
 
