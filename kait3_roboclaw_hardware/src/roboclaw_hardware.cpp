@@ -199,7 +199,7 @@ namespace kait3_roboclaw_hardware {
 
                 RCLCPP_FATAL(
                     logger,
-                    "Parameter `watchdog_timeout_sec` must be in range of %.1fs to %.1fs, but got %f",
+                    "Parameter `watchdog_timeout_ms` must be in range of %.1fs to %.1fs, but got %f",
                     static_cast<double>(min_timeout_ms) * ms_to_s,
                     static_cast<double>(max_timeout_ms) * ms_to_s,
                     static_cast<double>(watchdog_timeout_ms.value()) * ms_to_s
@@ -207,9 +207,10 @@ namespace kait3_roboclaw_hardware {
                 return hardware_interface::CallbackReturn::ERROR;
             }
             
-            RCLCPP_WARN(
+            RCLCPP_WARN_EXPRESSION(
                 logger,
-                "Parameter `watchdog_timeout_sec` set to 0, disabling the watchdog. "
+                watchdog_timeout_ms.value() == 0,
+                "Parameter `watchdog_timeout_ms` set to 0, disabling the watchdog. "
                 "Safe motor stopping on communication loss is not guaranteed"
             );
             
@@ -446,7 +447,7 @@ namespace kait3_roboclaw_hardware {
             roboclaw_driver_->drive_m1_m2_signed_duty_cycle(0, 0);
              
         } catch (const std::exception& ex) {
-            RCLCPP_FATAL(logger, "There was a problem ralated to communication. what(): %s", ex.what());
+            RCLCPP_FATAL(logger, "There was a problem raleted to communication. what(): %s", ex.what());
             return hardware_interface::CallbackReturn::ERROR;
         }
 

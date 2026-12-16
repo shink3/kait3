@@ -100,7 +100,7 @@ namespace kait3_roboclaw_hardware::driver {
 
         inline void validate_volts(double volts, const std::string param_name = "volts") {
             if (volts < 6.0 || 34.0 < volts) {
-                throw std::out_of_range( param_name  + " must be in range of 6.0V to 34.0V, but got" + std::to_string(volts) + "V");
+                throw std::out_of_range( param_name  + " must be in range of 6.0V to 34.0V, but got " + std::to_string(volts) + "V");
             }
         }
     }
@@ -135,6 +135,7 @@ namespace kait3_roboclaw_hardware::driver {
     constexpr bool RoboClaw::is_valid_baud_rate(std::uint32_t baud_rate) noexcept {
         switch (baud_rate) {
             case 2400:
+            case 4800:
             case 9600:
             case 19200:
             case 38400:
@@ -188,7 +189,7 @@ namespace kait3_roboclaw_hardware::driver {
                         continue;
                     throw std::system_error(errno, std::system_category(), "write");
                 } else if (num_written == 0) {
-                    throw SerialException("write retuned zero");
+                    throw SerialException("write returned zero");
                 } else {
                     total_written += static_cast<std::size_t>(num_written);
                 }
@@ -380,7 +381,7 @@ namespace kait3_roboclaw_hardware::driver {
 
     void RoboClaw::set_unacknowledged(bool unacknowledged) {
         if (is_open()) 
-            throw std::logic_error("cannot change unacknoledged while serial is open");
+            throw std::logic_error("cannot change unacknowledged while serial is open");
 
         unacknowledged_ = unacknowledged;
     }
@@ -391,7 +392,7 @@ namespace kait3_roboclaw_hardware::driver {
 
     void RoboClaw::set_max_attempts(std::uint32_t attempts) {
         if (is_open())
-            throw std::logic_error("cannot change max_attmpts while serial is open");
+            throw std::logic_error("cannot change max_attempts while serial is open");
 
         max_attempts_ = attempts;
     }
@@ -540,7 +541,7 @@ namespace kait3_roboclaw_hardware::driver {
                 );
             } catch (const SerialTimeoutException&)  {
                 ep = std::current_exception();
-                break;;
+                break;
             } catch (const CRCMismatchException&) {
                 ep = std::current_exception();
                 continue;
@@ -718,7 +719,7 @@ namespace kait3_roboclaw_hardware::driver {
     }
 
     std::tuple<std::uint8_t, std::uint8_t> RoboClaw::get_encoder_modes() {
-        return execute_query_command<std::uint16_t, std::uint16_t>(RoboClawCommand::get_encoder_modes);
+        return execute_query_command<std::uint8_t, std::uint8_t>(RoboClawCommand::get_encoder_modes);
     }
 
     void RoboClaw::set_m1_encoder_mode(std::uint8_t flag) {
@@ -869,11 +870,11 @@ namespace kait3_roboclaw_hardware::driver {
     }
 
     void RoboClaw::drive_m1_signed_duty_cycle(std::int16_t duty) {
-        execute_control_command<std::uint16_t>(RoboClawCommand::drive_m1_signed_duty, duty);
+        execute_control_command<std::int16_t>(RoboClawCommand::drive_m1_signed_duty, duty);
     }
 
     void RoboClaw::drive_m2_signed_duty_cycle(std::int16_t duty) {
-        execute_control_command<std::uint16_t>(RoboClawCommand::drive_m2_signed_duty, duty);
+        execute_control_command<std::int16_t>(RoboClawCommand::drive_m2_signed_duty, duty);
     }
 
     void RoboClaw::drive_m1_m2_signed_duty_cycle(std::int16_t m1_duty, std::int16_t m2_duty) {

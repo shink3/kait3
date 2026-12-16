@@ -23,8 +23,8 @@ namespace kait3_roboclaw_hardware::driver {
         SerialTimeoutException::Operation op,
         const SerialTimeoutException::duration& timeout
     ) {
-        return std::string("serial") + (op == Operation::read ? "read" : "write") + 
-                "timeout after " + std::to_string(std::chrono::duration_cast<std::chrono::milliseconds>(timeout).count()) +
+        return std::string("serial ") + (op == Operation::read ? "read" : "write") + 
+                " timeout after " + std::to_string(std::chrono::duration_cast<std::chrono::milliseconds>(timeout).count()) +
                 "ms";
     }
 
